@@ -1,0 +1,407 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* HUD (Score & Lives) */
+.hud {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 100;
+}
+
+.score-container, .lives-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.label {
+    color: #555;
+    margin-right: 10px;
+}
+
+.value {
+    color: #667eea;
+    font-size: 28px;
+}
+
+/* Game Container */
+.game-container {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 600px;
+    margin: 120px auto 0;
+}
+
+/* Conveyor Belt */
+.conveyor-belt {
+    position: absolute;
+    top: 30%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 150px;
+    background: #2c3e50;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: 
+        inset 0 10px 20px rgba(0, 0, 0, 0.3),
+        0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.belt-surface {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #34495e 0px,
+        #34495e 40px,
+        #2c3e50 40px,
+        #2c3e50 80px
+    );
+    animation: beltMove 3s linear infinite;
+    left: -100%;
+}
+
+@keyframes beltMove {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(80px);
+    }
+}
+
+/* Luggage Items */
+.luggage {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    cursor: grab;
+    z-index: 10;
+    transition: transform 0.1s ease;
+    left: -200px;
+}
+
+.luggage.moving {
+    animation: moveAcrossBelt linear forwards;
+}
+
+@keyframes moveAcrossBelt {
+    0% {
+        left: -200px;
+    }
+    100% {
+        left: calc(100% + 200px);
+    }
+}
+
+.luggage:active {
+    cursor: grabbing;
+}
+
+.luggage.dragging {
+    opacity: 0.7;
+    transform: scale(1.1);
+    z-index: 1000;
+}
+
+.luggage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.luggage-tag {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.luggage-tag.british-airways {
+    background: #0b3d91;
+    color: white;
+}
+
+.luggage-tag.aer-lingus {
+    background: #009a44;
+    color: white;
+}
+
+.luggage-tag.iberia {
+    background: #d50032;
+    color: white;
+}
+
+.luggage-tag.vueling {
+    background: #ffcc00;
+    color: #222;
+}
+
+/* Shake Animation for Errors */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.luggage.error {
+    animation: shake 0.5s;
+}
+
+/* Drop Zones */
+.drop-zones {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.drop-zone {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 4px dashed #ccc;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    pointer-events: all;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.drop-zone:nth-child(1) {
+    bottom: 80px;
+    left: 10%;
+    transform: translateX(-50%);
+}
+
+.drop-zone:nth-child(2) {
+    bottom: 80px;
+    left: 35%;
+    transform: translateX(-50%);
+}
+
+.drop-zone:nth-child(3) {
+    bottom: 80px;
+    left: 65%;
+    transform: translateX(-50%);
+}
+
+.drop-zone:nth-child(4) {
+    bottom: 80px;
+    left: 90%;
+    transform: translateX(-50%);
+}
+
+.drop-zone.drag-over {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: #667eea;
+    border-style: solid;
+    transform: translateX(-50%) scale(1.05);
+}
+
+.airline-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.airline-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
+
+/* Celebration Effect */
+@keyframes celebrate {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.drop-zone.correct {
+    animation: celebrate 0.5s;
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4CAF50;
+}
+
+/* Game Over Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: modalAppear 0.5s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content h1 {
+    color: #d50032;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 28px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.final-score span {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 36px;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+}
+
+.restart-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .game-container {
+        width: 95%;
+        height: 400px;
+        margin-top: 100px;
+    }
+
+    .conveyor-belt {
+        width: 70%;
+        height: 150px;
+    }
+
+    .drop-zone {
+        width: 100px;
+        height: 100px;
+        padding: 10px;
+    }
+
+    .airline-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .airline-name {
+        font-size: 10px;
+    }
+
+    .luggage {
+        width: 60px;
+        height: 60px;
+    }
+
+    .hud {
+        padding: 0 20px;
+    }
+
+    .score-container, .lives-container {
+        padding: 10px 20px;
+        font-size: 18px;
+    }
+
+    .value {
+        font-size: 22px;
+    }
+
+    .modal-content {
+        padding: 30px;
+    }
+
+    .modal-content h1 {
+        font-size: 36px;
+    }
+
+    .final-score {
+        font-size: 22px;
+    }
+
+    .final-score span {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Iberia Logo - Red and Yellow -->
+  <rect width="100" height="100" fill="#d50032"/>
+  <circle cx="50" cy="40" r="18" fill="#ffcc00"/>
+  <path d="M35 40 L50 50 L65 40" stroke="white" stroke-width="3" fill="none"/>
+  <text x="50" y="85" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffcc00" text-anchor="middle">IB</text>
+</svg>

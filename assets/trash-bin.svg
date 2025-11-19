@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <!-- Trash Bin / Container SVG -->
+  <defs>
+    <linearGradient id="binGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c757d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#495057;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shadow -->
+  <ellipse cx="60" cy="135" rx="45" ry="5" fill="#000" opacity="0.2"/>
+  
+  <!-- Bin body (trapezoid shape) -->
+  <path d="M 30 40 L 20 120 L 100 120 L 90 40 Z" fill="url(#binGrad)" stroke="#343a40" stroke-width="2"/>
+  
+  <!-- Bin rim/top -->
+  <rect x="25" y="35" width="70" height="8" rx="2" fill="#495057" stroke="#343a40" stroke-width="2"/>
+  
+  <!-- Metal rim highlight -->
+  <rect x="25" y="35" width="70" height="3" rx="1" fill="#adb5bd" opacity="0.5"/>
+  
+  <!-- Vertical lines on bin -->
+  <line x1="40" y1="45" x2="35" y2="115" stroke="#343a40" stroke-width="1.5" opacity="0.3"/>
+  <line x1="60" y1="45" x2="55" y2="115" stroke="#343a40" stroke-width="1.5" opacity="0.3"/>
+  <line x1="80" y1="45" x2="75" y2="115" stroke="#343a40" stroke-width="1.5" opacity="0.3"/>
+  
+  <!-- Bottom base -->
+  <path d="M 20 120 L 22 125 L 98 125 L 100 120 Z" fill="#343a40"/>
+  
+  <!-- Warning stripes -->
+  <rect x="25" y="50" width="8" height="12" fill="#ffc107" opacity="0.7"/>
+  <rect x="25" y="64" width="8" height="12" fill="#343a40" opacity="0.4"/>
+  <rect x="25" y="78" width="8" height="12" fill="#ffc107" opacity="0.7"/>
+  
+  <!-- Recycling/trash symbol -->
+  <circle cx="60" cy="75" r="15" fill="none" stroke="#adb5bd" stroke-width="2" opacity="0.6"/>
+  <path d="M 50 75 L 60 65 L 70 75 M 60 65 L 60 85" stroke="#adb5bd" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+</svg>
